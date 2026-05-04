@@ -380,9 +380,9 @@ export default function Signup({
           "[--cal-brand-text:#FFFFFF] dark:[--cal-brand-text:#000000]",
           "[--cal-brand-emphasis:#101010] dark:[--cal-brand-emphasis:#e1e1e1]"
         )}>
-        <div className="grid w-full max-w-[1440px] grid-cols-1 grid-rows-1 overflow-hidden bg-cal-muted lg:grid-cols-2 2xl:rounded-[20px] 2xl:border 2xl:border-subtle 2xl:py-6">
+        <div className="grid w-full max-w-[1440px] grid-cols-1 grid-rows-1 bg-cal-muted lg:grid-cols-2 2xl:rounded-[20px] 2xl:border 2xl:border-subtle 2xl:py-6">
           {/* Left side */}
-          <div className="mt-0 mr-auto ml-auto flex w-full max-w-xl flex-col px-4 pt-6 sm:px-16 md:px-20 lg:mt-24 2xl:px-28">
+          <div className="mt-0 mr-auto ml-auto flex w-full max-w-xl min-w-0 flex-col px-4 pt-6 sm:px-16 md:px-20 lg:mt-24 2xl:px-28">
             {accountUnderReview ? (
               <div
                 className="flex flex-col items-center gap-4 py-10 text-center"
@@ -394,7 +394,7 @@ export default function Signup({
                 <p className="font-medium text-base text-subtle leading-5">
                   {t("account_under_review_description")}
                 </p>
-                <Button href="/auth/login" className="mt-4">
+                <Button href="/auth/login" className="mt-4 py-2.5 px-4">
                   {t("go_back_login")}
                 </Button>
               </div>
@@ -577,7 +577,7 @@ export default function Signup({
                       <Button
                         type="submit"
                         data-testid="signup-submit-button"
-                        className="my-2 w-full justify-center"
+                        className="my-3 w-full justify-center py-2.5 px-4"
                         loading={loadingSubmitState}
                         disabled={
                           !!formMethods.formState.errors.username ||
@@ -617,7 +617,7 @@ export default function Signup({
                               />
                             </>
                           }
-                          className={classNames("w-full justify-center rounded-md text-center")}
+                          className={classNames("w-full justify-center rounded-md py-2.5 px-4 text-center")}
                           data-testid="continue-with-google-button"
                           onClick={async () => {
                             posthog.capture("signup_google_button_clicked", {
@@ -668,7 +668,7 @@ export default function Signup({
                               />
                             </>
                           }
-                          className={classNames("w-full justify-center rounded-md text-center")}
+                          className={classNames("w-full justify-center rounded-md py-2.5 px-4 text-center")}
                           data-testid="continue-with-microsoft-button"
                           onClick={async () => {
                             posthog.capture("signup_microsoft_button_clicked", {
@@ -717,7 +717,7 @@ export default function Signup({
                       <Button
                         color="secondary"
                         disabled={isGoogleLoading || isMicrosoftLoading}
-                        className={classNames("w-full justify-center rounded-md text-center")}
+                        className={classNames("w-full justify-center rounded-md py-2.5 px-4 text-center")}
                         onClick={() => {
                           posthog.capture("signup_email_button_clicked", {
                             has_token: !!token,
@@ -736,7 +736,7 @@ export default function Signup({
                 {/* Already have an account & T&C */}
                 <div className="mt-10 flex h-full flex-col justify-end pb-6 text-xs">
                   <div className="flex flex-col text-sm">
-                    <div className="flex gap-1">
+                    <div className="flex gap-2 py-2">
                       <p className="text-subtle">{t("already_have_account")}</p>
                       <Link href="/auth/login" className="text-emphasis hover:underline">
                         {t("sign_in")}
@@ -770,57 +770,65 @@ export default function Signup({
               </>
             )}
           </div>
-          <div className="mx-auto mt-24 w-full max-w-2xl flex-col justify-between rounded-l-2xl border-subtle pl-4 lg:mt-0 lg:flex lg:max-w-full lg:border lg:bg-subtle lg:py-12 lg:pl-12 dark:bg-none">
+          <div className="mx-auto mt-24 w-full max-w-2xl min-w-0 flex-col justify-between rounded-l-2xl border-subtle pl-4 lg:mt-0 lg:flex lg:max-w-full lg:border lg:bg-subtle lg:py-12 lg:pl-12 dark:bg-none">
             {IS_CALCOM && (
               <>
-                <div className="-mt-4 mr-12 mb-6 grid w-full grid-cols-3 gap-5 pr-4 sm:gap-3 lg:grid-cols-4">
-                  <div>
+                <div className="-mt-4 mr-12 mb-6 grid w-full grid-cols-2 gap-5 pr-4 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
+                  <div className="flex items-center justify-center">
                     {/* eslint-disable @next/next/no-img-element */}
                     <img
                       src="/product-cards/product-of-the-day.svg"
-                      className="h-[34px] w-full dark:invert"
+                      className="h-[34px] w-full object-contain dark:invert"
                       alt="Cal.diy was Product of the Day at ProductHunt"
                     />
                   </div>
-                  <div>
+                  <div className="flex items-center justify-center">
                     {/* eslint-disable @next/next/no-img-element */}
                     <img
                       src="/product-cards/product-of-the-week.svg"
-                      className="h-[34px] w-full dark:invert"
+                      className="h-[34px] w-full object-contain dark:invert"
                       alt="Cal.diy was Product of the Week at ProductHunt"
                     />
                   </div>
-                  <div>
+                  <div className="flex items-center justify-center">
                     {/* eslint-disable @next/next/no-img-element */}
                     <img
                       src="/product-cards/product-of-the-month.svg"
-                      className="h-[34px] w-full dark:invert"
+                      className="h-[34px] w-full object-contain dark:invert"
                       alt="Cal.diy was Product of the Month at ProductHunt"
                     />
                   </div>
                 </div>
-                <div className="mr-12 mb-6 grid w-full grid-cols-3 gap-5 pr-4 sm:gap-3 lg:grid-cols-4">
-                  <div>
+                <div className="mr-12 mb-6 grid w-full grid-cols-2 gap-5 pr-4 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
+                  <div className="flex items-center justify-center">
                     {/* eslint-disable @next/next/no-img-element */}
                     <img
                       src="/product-cards/producthunt.svg"
-                      className="h-[54px] w-full"
+                      className="h-[54px] w-full object-contain"
                       alt="ProductHunt Rating of 5 Stars"
                     />
                   </div>
-                  <div>
+                  <div className="flex items-center justify-center">
                     {/* eslint-disable @next/next/no-img-element */}
                     <img
                       src="/product-cards/google-reviews.svg"
-                      className="h-[54px] w-full"
+                      className="h-[54px] w-full object-contain"
                       alt="Google Reviews Rating of 4.7 Stars"
                     />
                   </div>
-                  <div>
+                  <div className="flex items-center justify-center">
+                    {/* eslint-disable @next/next/no-img-element */}
+                    <img
+                      src="/product-cards/trustpilot.svg"
+                      className="h-[54px] w-full object-contain"
+                      alt="Trustpilot Rating of 4.9 Stars"
+                    />
+                  </div>
+                  <div className="flex items-center justify-center">
                     {/* eslint-disable @next/next/no-img-element */}
                     <img
                       src="/product-cards/g2.svg"
-                      className="h-[54px] w-full"
+                      className="h-[54px] w-full object-contain"
                       alt="G2 Rating of 4.7 Stars"
                     />
                   </div>
@@ -828,10 +836,10 @@ export default function Signup({
               </>
             )}
             <div className="hidden rounded-tl-2xl rounded-br-none rounded-bl-2xl border border-default border-r-0 border-dashed bg-black/3 lg:block lg:py-[6px] lg:pl-[6px] dark:bg-white/5">
-              <img className="block dark:hidden" src="/mock-event-type-list.svg" alt="Cal.diy Booking Page" />
+              <img className="block w-full h-auto dark:hidden" src="/mock-event-type-list.svg" alt="Cal.diy Booking Page" />
               {/* eslint-disable @next/next/no-img-element */}
               <img
-                className="hidden dark:block"
+                className="hidden w-full h-auto dark:block"
                 src="/mock-event-type-list-dark.svg"
                 alt="Cal.diy Booking Page"
               />

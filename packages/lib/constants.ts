@@ -47,9 +47,16 @@ export const EMAIL_FROM_NAME = process.env.EMAIL_FROM_NAME || APP_NAME;
 // As website isn't setup for preview environments, use the webapp url instead
 // If it's a .vercel.app domain, keep it.
 // Else use the website url if defined and finally fallback to the webapp url
-export const CAL_URL = new URL(WEBAPP_URL).hostname.endsWith(".vercel.app")
-  ? WEBAPP_URL
-  : ensureProtocol(process.env.NEXT_PUBLIC_WEBSITE_URL) || WEBAPP_URL;
+export const CAL_URL = (() => {
+  try {
+    const url = new URL(WEBAPP_URL);
+    return url.hostname.endsWith(".vercel.app")
+      ? WEBAPP_URL
+      : ensureProtocol(process.env.NEXT_PUBLIC_WEBSITE_URL) || WEBAPP_URL;
+  } catch (e) {
+    return WEBAPP_URL;
+  }
+})();
 
 export const IS_CALCOM =
   WEBAPP_URL &&
@@ -137,8 +144,21 @@ export const API_NAME_LENGTH_MAX_LIMIT = 80;
 export const MINUTES_TO_BOOK = process.env.NEXT_PUBLIC_MINUTES_TO_BOOK || "5";
 export const ENABLE_PROFILE_SWITCHER = process.env.NEXT_PUBLIC_ENABLE_PROFILE_SWITCHER === "1";
 // Needed for orgs
-export const ALLOWED_HOSTNAMES = JSON.parse(`[${process.env.ALLOWED_HOSTNAMES || ""}]`) as string[];
-export const RESERVED_SUBDOMAINS = JSON.parse(`[${process.env.RESERVED_SUBDOMAINS || ""}]`) as string[];
+export const ALLOWED_HOSTNAMES = (() => {
+  try {
+    return JSON.parse(`[${process.env.ALLOWED_HOSTNAMES || ""}]`) as string[];
+  } catch (e) {
+    return (process.env.ALLOWED_HOSTNAMES || "").split(",").map((h: string) => h.trim().replace(/^"|"$/g, "")).filter(Boolean);
+  }
+})();
+
+export const RESERVED_SUBDOMAINS = (() => {
+  try {
+    return JSON.parse(`[${process.env.RESERVED_SUBDOMAINS || ""}]`) as string[];
+  } catch (e) {
+    return (process.env.RESERVED_SUBDOMAINS || "").split(",").map((h: string) => h.trim().replace(/^"|"$/g, "")).filter(Boolean);
+  }
+})();
 
 export const ORGANIZATION_SELF_SERVE_PRICE = parseFloat(
   process.env.NEXT_PUBLIC_ORGANIZATIONS_SELF_SERVE_PRICE_NEW || "37"

@@ -11,7 +11,13 @@
       "@prisma/client/*": ["@calcom/prisma/client/*"],
       "@calcom/testing/*": ["../../packages/testing/src/*"],
       "@calcom/repository/*": ["@calcom/lib/server/repository/*"],
-      "@coss/ui/*": ["../../packages/coss-ui/src/*"]
+      "@coss/ui/*": ["../../packages/coss-ui/src/*"],
+      "@calcom/lib/*": ["../../packages/lib/*"],
+      "@calcom/features/*": ["../../packages/features/*"],
+      "@calcom/ui/*": ["../../packages/ui/src/*"],
+      "@calcom/prisma/*": ["../../packages/prisma/*"],
+      "@calcom/app-store/*": ["../../packages/app-store/*"],
+      "@calcom/types/*": ["../../packages/types/*"]
     },
     "plugins": [
       {
